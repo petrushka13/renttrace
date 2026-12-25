@@ -1,0 +1,377 @@
+{
+  "portfolio": "Demo Property Portfolio",
+  "period": "2026-12",
+  "summary": {
+    "expected": 6375000,
+    "matched_received": 5585000,
+    "outstanding": 840000,
+    "overpaid": 50000,
+    "unmatched_received": 100000,
+    "unique_received": 5685000,
+    "net_variance": -790000,
+    "coverage_pct": 86.8,
+    "invoice_count": 20,
+    "source_payment_count": 23,
+    "accepted_payment_count": 20,
+    "settled_count": 16,
+    "invoice_issue_count": 4,
+    "source_issue_count": 4,
+    "status_counts": {
+      "SETTLED": 16,
+      "MISSING": 2,
+      "PARTIAL": 1,
+      "OVERPAID": 1
+    },
+    "incident_counts": {
+      "DUPLICATE": 1,
+      "CONFLICT": 1,
+      "UNMATCHED": 1,
+      "INVALID": 1
+    }
+  },
+  "invoices": [
+    {
+      "invoice_id": "INV-001",
+      "property": "Unit 01",
+      "expected": 320000,
+      "received": 320000,
+      "variance": 0,
+      "status": "SETTLED",
+      "evidence": [
+        {
+          "payment_id": "PAY-001",
+          "source_row": 1,
+          "amount": 320000
+        }
+      ],
+      "action": "No reconciliation action needed."
+    },
+    {
+      "invoice_id": "INV-002",
+      "property": "Unit 02",
+      "expected": 280000,
+      "received": 280000,
+      "variance": 0,
+      "status": "SETTLED",
+      "evidence": [
+        {
+          "payment_id": "PAY-002",
+          "source_row": 2,
+          "amount": 280000
+        }
+      ],
+      "action": "No reconciliation action needed."
+    },
+    {
+      "invoice_id": "INV-003",
+      "property": "Unit 03",
+      "expected": 350000,
+      "received": 0,
+      "variance": -350000,
+      "status": "MISSING",
+      "evidence": [],
+      "action": "Verify whether the payment is absent from the source ledger."
+    },
+    {
+      "invoice_id": "INV-004",
+      "property": "Unit 04",
+      "expected": 250000,
+      "received": 250000,
+      "variance": 0,
+      "status": "SETTLED",
+      "evidence": [
+        {
+          "payment_id": "PAY-004",
+          "source_row": 3,
+          "amount": 250000
+        }
+      ],
+      "action": "No reconciliation action needed."
+    },
+    {
+      "invoice_id": "INV-005",
+      "property": "Unit 05",
+      "expected": 420000,
+      "received": 320000,
+      "variance": -100000,
+      "status": "PARTIAL",
+      "evidence": [
+        {
+          "payment_id": "PAY-005",
+          "source_row": 4,
+          "amount": 320000
+        }
+      ],
+      "action": "Review the remaining balance and any agreed adjustment."
+    },
+    {
+      "invoice_id": "INV-006",
+      "property": "Unit 06",
+      "expected": 300000,
+      "received": 300000,
+      "variance": 0,
+      "status": "SETTLED",
+      "evidence": [
+        {
+          "payment_id": "PAY-006",
+          "source_row": 5,
+          "amount": 300000
+        }
+      ],
+      "action": "No reconciliation action needed."
+    },
+    {
+      "invoice_id": "INV-007",
+      "property": "Unit 07",
+      "expected": 290000,
+      "received": 290000,
+      "variance": 0,
+      "status": "SETTLED",
+      "evidence": [
+        {
+          "payment_id": "PAY-007",
+          "source_row": 6,
+          "amount": 290000
+        }
+      ],
+      "action": "No reconciliation action needed."
+    },
+    {
+      "invoice_id": "INV-008",
+      "property": "Unit 08",
+      "expected": 400000,
+      "received": 400000,
+      "variance": 0,
+      "status": "SETTLED",
+      "evidence": [
+        {
+          "payment_id": "PAY-008A",
+          "source_row": 7,
+          "amount": 150000
+        },
+        {
+          "payment_id": "PAY-008B",
+          "source_row": 8,
+          "amount": 250000
+        }
+      ],
+      "action": "No reconciliation action needed."
+    },
+    {
+      "invoice_id": "INV-009",
+      "property": "Unit 09",
+      "expected": 260000,
+      "received": 260000,
+      "variance": 0,
+      "status": "SETTLED",
+      "evidence": [
+        {
+          "payment_id": "PAY-009",
+          "source_row": 9,
+          "amount": 260000
+        }
+      ],
+      "action": "No reconciliation action needed."
+    },
+    {
+      "invoice_id": "INV-010",
+      "property": "Unit 10",
+      "expected": 340000,
+      "received": 390000,
+      "variance": 50000,
+      "status": "OVERPAID",
+      "evidence": [
+        {
+          "payment_id": "PAY-010",
+          "source_row": 10,
+          "amount": 390000
+        }
+      ],
+      "action": "Check whether the excess is an advance or a recording error."
+    },
+    {
+      "invoice_id": "INV-011",
+      "property": "Unit 11",
+      "expected": 310000,
+      "received": 310000,
+      "variance": 0,
+      "status": "SETTLED",
+      "evidence": [
+        {
+          "payment_id": "PAY-011",
+          "source_row": 11,
+          "amount": 310000
+        }
+      ],
+      "action": "No reconciliation action needed."
+    },
+    {
+      "invoice_id": "INV-012",
+      "property": "Unit 12",
+      "expected": 360000,
+      "received": 360000,
+      "variance": 0,
+      "status": "SETTLED",
+      "evidence": [
+        {
+          "payment_id": "PAY-012",
+          "source_row": 12,
+          "amount": 360000
+        }
+      ],
+      "action": "No reconciliation action needed."
+    },
+    {
+      "invoice_id": "INV-013",
+      "property": "Unit 13",
+      "expected": 275000,
+      "received": 275000,
+      "variance": 0,
+      "status": "SETTLED",
+      "evidence": [
+        {
+          "payment_id": "PAY-013",
+          "source_row": 13,
+          "amount": 275000
+        }
+      ],
+      "action": "No reconciliation action needed."
+    },
+    {
+      "invoice_id": "INV-014",
+      "property": "Unit 14",
+      "expected": 330000,
+      "received": 330000,
+      "variance": 0,
+      "status": "SETTLED",
+      "evidence": [
+        {
+          "payment_id": "PAY-014",
+          "source_row": 14,
+          "amount": 330000
+        }
+      ],
+      "action": "No reconciliation action needed."
+    },
+    {
+      "invoice_id": "INV-015",
+      "property": "Unit 15",
+      "expected": 390000,
+      "received": 0,
+      "variance": -390000,
+      "status": "MISSING",
+      "evidence": [],
+      "action": "Verify whether the payment is absent from the source ledger."
+    },
+    {
+      "invoice_id": "INV-016",
+      "property": "Unit 16",
+      "expected": 300000,
+      "received": 300000,
+      "variance": 0,
+      "status": "SETTLED",
+      "evidence": [
+        {
+          "payment_id": "PAY-016",
+          "source_row": 15,
+          "amount": 300000
+        }
+      ],
+      "action": "No reconciliation action needed."
+    },
+    {
+      "invoice_id": "INV-017",
+      "property": "Unit 17",
+      "expected": 240000,
+      "received": 240000,
+      "variance": 0,
+      "status": "SETTLED",
+      "evidence": [
+        {
+          "payment_id": "PAY-017",
+          "source_row": 16,
+          "amount": 240000
+        }
+      ],
+      "action": "No reconciliation action needed."
+    },
+    {
+      "invoice_id": "INV-018",
+      "property": "Unit 18",
+      "expected": 365000,
+      "received": 365000,
+      "variance": 0,
+      "status": "SETTLED",
+      "evidence": [
+        {
+          "payment_id": "PAY-018",
+          "source_row": 17,
+          "amount": 365000
+        }
+      ],
+      "action": "No reconciliation action needed."
+    },
+    {
+      "invoice_id": "INV-019",
+      "property": "Unit 19",
+      "expected": 315000,
+      "received": 315000,
+      "variance": 0,
+      "status": "SETTLED",
+      "evidence": [
+        {
+          "payment_id": "PAY-019",
+          "source_row": 18,
+          "amount": 315000
+        }
+      ],
+      "action": "No reconciliation action needed."
+    },
+    {
+      "invoice_id": "INV-020",
+      "property": "Unit 20",
+      "expected": 280000,
+      "received": 280000,
+      "variance": 0,
+      "status": "SETTLED",
+      "evidence": [
+        {
+          "payment_id": "PAY-020",
+          "source_row": 19,
+          "amount": 280000
+        }
+      ],
+      "action": "No reconciliation action needed."
+    }
+  ],
+  "incidents": [
+    {
+      "kind": "DUPLICATE",
+      "reference": "PAY-002",
+      "amount": 280000,
+      "detail": "Row 20 repeats payment ID from row 2; first valid record retained.",
+      "action": "Verify both source records before changing the ledger."
+    },
+    {
+      "kind": "CONFLICT",
+      "reference": "PAY-010",
+      "amount": 340000,
+      "detail": "Row 21 repeats payment ID from row 10; first valid record retained.",
+      "action": "Verify both source records before changing the ledger."
+    },
+    {
+      "kind": "UNMATCHED",
+      "reference": "PAY-900",
+      "amount": 100000,
+      "detail": "Row 22 references unknown invoice INV-900; not applied to rent.",
+      "action": "Identify the correct invoice or confirm the payment is unrelated."
+    },
+    {
+      "kind": "INVALID",
+      "reference": "Payment row 23",
+      "amount": null,
+      "detail": "Rejected: payment_id, invoice_id and a positive integer amount are required.",
+      "action": "Review the source record and correct its format."
+    }
+  ]
+}

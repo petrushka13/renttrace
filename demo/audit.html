@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>RentTrace — Demo Property Portfolio</title>
+<style>
+:root{--bg:#0b1019;--panel:#111a27;--panel2:#152131;--border:#263447;--text:#e8edf4;--muted:#96a7bb;--green:#64d8aa;--amber:#ffbd75;--red:#ff8584;--blue:#9dbdfc}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,input{font:inherit}button,a,input,summary{outline-offset:4px}button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--green)}a{color:var(--green)}button{cursor:pointer}
+header{border-bottom:1px solid var(--border);background:#0d1420}.header-inner{max-width:1260px;margin:auto;min-height:68px;padding:15px 36px;display:flex;align-items:center;justify-content:space-between;gap:24px}.brand{display:flex;gap:10px;align-items:center;font-weight:750;font-size:21px;letter-spacing:-.7px}.brand-mark{height:30px;width:30px;background:#173c35;color:var(--green);border-radius:9px;display:grid;place-items:center;font-weight:850;font-size:17px}.header-actions{display:flex;align-items:center;gap:10px}.button{background:var(--panel);border:1px solid var(--border);color:var(--text);border-radius:7px;padding:8px 13px;text-decoration:none;white-space:nowrap}.button:hover{background:var(--panel2)}.button.primary{color:#071d16;background:var(--green);border-color:var(--green);font-weight:650}
+main{max-width:1260px;margin:auto;padding:36px 36px 56px}.eyebrow{color:var(--green);font:600 11px/1.2 ui-monospace,SFMono-Regular,monospace;letter-spacing:1.5px;text-transform:uppercase}.hero{display:flex;justify-content:space-between;gap:24px;align-items:end;margin-bottom:25px}.hero h1{font-size:clamp(32px,4vw,49px);line-height:1.12;letter-spacing:-2px;margin:9px 0 7px}.hero p{margin:0;color:var(--muted)}.period{display:flex;flex-direction:column;align-items:end;white-space:nowrap}.period strong{font-size:19px;font-variant-numeric:tabular-nums}.period small{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}.card{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:18px 20px;min-width:0}.card span.label{color:var(--muted);font-size:12px;display:block}.metric{font-size:clamp(20px,2.35vw,31px);font-weight:730;letter-spacing:-.8px;white-space:nowrap;font-variant-numeric:tabular-nums;margin:7px 0 2px}.card small{color:var(--muted)}.metric.red{color:var(--red)}.metric.green{color:var(--green)}.card.emphasis{border-color:#704248;background:linear-gradient(135deg,#271b27,#151d2a)}.split{display:grid;grid-template-columns:1.1fr .9fr;gap:13px;margin-top:13px}.panel{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:20px}.panel-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px}.panel-head h2,.section-head h2{font-size:17px;margin:0;letter-spacing:-.3px}.coverage-val{font-size:29px;font-weight:720;color:var(--green);letter-spacing:-.8px}.track{height:11px;background:#273647;border-radius:8px;overflow:hidden;margin:13px 0 10px}.fill{height:100%;background:linear-gradient(90deg,#3cb28c,#71e3ba);border-radius:8px;width:86.8%}.scale,.soft{font-size:12px;color:var(--muted)}.scale{display:flex;justify-content:space-between}.breakdown{display:grid;grid-template-columns:1fr auto;gap:5px 20px;margin-top:9px}.breakdown div{color:var(--muted)}.breakdown strong{font-variant-numeric:tabular-nums}.separator{grid-column:1/-1;height:1px;background:var(--border);margin:3px 0}.section{margin-top:29px}.section-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:11px}.section-head p{color:var(--muted);margin:0;font-size:12px}.table-panel{padding:0;overflow:hidden}.toolbar{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:15px;border-bottom:1px solid var(--border);flex-wrap:wrap}.filters{display:flex;flex-wrap:wrap;gap:5px}.filter{color:var(--muted);background:transparent;border:1px solid transparent;padding:6px 10px;border-radius:6px;font-size:12px}.filter.active{color:var(--text);background:#26354a;border-color:#344863}.filter:hover{color:var(--text)}.search{border-radius:7px;border:1px solid var(--border);background:#0b131f;color:var(--text);padding:8px 11px;min-width:180px}.table-scroll{overflow:auto}table{width:100%;border-collapse:collapse;min-width:805px}th{color:var(--muted);text-transform:uppercase;font-size:10px;letter-spacing:.8px;font-weight:650;text-align:left;background:#101826;padding:12px 16px}td{padding:13px 16px;border-top:1px solid var(--border);vertical-align:top;font-size:13px}td strong{font-weight:640}td small{display:block;color:var(--muted);font:11px/1.6 ui-monospace,SFMono-Regular,monospace}.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}.variance{font-weight:650}.variance.missing,.variance.partial{color:var(--red)}.variance.overpaid{color:var(--blue)}.variance.settled{color:var(--muted)}.status{display:inline-block;padding:2px 8px;font-size:11px;font-weight:650;letter-spacing:.1px;border-radius:5px;white-space:nowrap}.status.settled{background:#183c32;color:var(--green)}.status.missing,.status.conflict,.status.invalid{background:#432931;color:#ffaaa4}.status.partial,.status.duplicate,.status.unmatched{background:#413323;color:var(--amber)}.status.overpaid{background:#233752;color:var(--blue)}details{max-width:300px;min-width:120px}summary{cursor:pointer;color:var(--blue);white-space:nowrap;font-size:12px}details ul{padding-left:16px;margin:7px 0;color:var(--muted);font-size:12px}details p{font-size:12px;color:var(--muted);margin:5px 0 0}tr:hover{background:#152031}.table-footer{border-top:1px solid var(--border);color:var(--muted);font-size:12px;padding:10px 16px}.incidents{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.incident{background:var(--panel);border:1px solid var(--border);border-left:3px solid #b58149;border-radius:9px;padding:16px 18px}.incident.conflict,.incident.invalid{border-left-color:#b96167}.incident-head{display:flex;justify-content:space-between;gap:8px;align-items:center}.incident-head strong{font-variant-numeric:tabular-nums;font-size:14px}.incident h3{font:600 14px ui-monospace,SFMono-Regular,monospace;margin:12px 0 8px}.incident p{color:var(--muted);font-size:12px;margin:4px 0}.incident .action{color:var(--text);margin:12px 0 0;padding-top:10px;border-top:1px solid var(--border)}.note{border-top:1px solid var(--border);margin-top:32px;padding-top:17px;font-size:12px;color:var(--muted);display:grid;grid-template-columns:2fr 1fr;gap:24px}.note p{margin:0}.empty{color:var(--muted)}
+@media(max-width:940px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.split{grid-template-columns:1fr}.metric{font-size:27px}}
+@media(max-width:620px){main{padding:24px 16px 36px}.header-inner{padding:12px 16px;gap:12px}.brand{font-size:19px}.header-actions{gap:5px}.button{font-size:11px;padding:7px 9px}.hero{align-items:start;flex-direction:column;gap:10px}.hero h1{font-size:34px}.period{align-items:start}.grid{gap:8px}.card{padding:12px}.metric{font-size:clamp(17px,4.6vw,24px)}.incidents,.note{grid-template-columns:1fr}.section-head{display:block}.search{width:100%}}
+@media print{body{--bg:#fff;--panel:#fff;--panel2:#f4f4f4;--text:#172331;--muted:#46556a;--border:#cbd2dc;--green:#17684b;--red:#a92323;--blue:#174e8a;background:white;color:var(--text)}header{background:white}.header-actions,.toolbar{display:none}.table-scroll{overflow:visible}table{min-width:0}th{background:#f3f5f7}td,th{padding:8px}.card.emphasis{background:#fff}.section,.incident,.card{break-inside:avoid}main{padding:12px}.metric{font-size:19px}}
+</style>
+</head>
+<body>
+<header><div class="header-inner">
+  <div class="brand"><span class="brand-mark" aria-hidden="true">R</span>RentTrace</div>
+  <div class="header-actions"><a class="button" href="audit.json" download>Export JSON</a><button class="button primary" type="button" onclick="window.print()">Print report</button></div>
+</div></header>
+<main>
+  <div class="hero">
+    <div><div class="eyebrow">Reconciliation report</div><h1>Demo Property Portfolio</h1><p>Expected rent versus unique, matched payment records.</p></div>
+    <div class="period"><small>Ledger period</small><strong>2026-12</strong></div>
+  </div>
+  <div class="grid">
+    <article class="card"><span class="label">Expected rent</span><div class="metric">6,375,000 ₸</div><small>20 invoices</small></article>
+    <article class="card"><span class="label">Matched receipts</span><div class="metric">5,585,000 ₸</div><small>Includes excess payments</small></article>
+    <article class="card emphasis"><span class="label">Outstanding rent</span><div class="metric red">840,000 ₸</div><small>2 missing · 1 partial</small></article>
+    <article class="card"><span class="label">Settled invoices</span><div class="metric green">16 / 20</div><small>1 overpaid invoices</small></article>
+  </div>
+  <div class="split">
+    <section class="panel"><div class="panel-head"><h2>Collection coverage</h2><div class="coverage-val">86.8%</div></div>
+      <div class="track" role="progressbar" aria-label="Collection coverage" aria-valuetext="86.8%"><div class="fill"></div></div>
+      <div class="scale"><span>0%</span><span>100%</span></div><p class="soft">Payments are capped at each invoice's expected amount for coverage. Overpayments cannot hide another invoice's balance.</p>
+    </section>
+    <section class="panel"><div class="panel-head"><h2>Receipt reconciliation</h2></div>
+      <div class="breakdown"><div>Unique valid receipts</div><strong>5,685,000 ₸</strong><div>Less: unmatched receipts</div><strong>100,000 ₸</strong><div class="separator"></div><div>Net matched receipts</div><strong>5,585,000 ₸</strong><div>Gross overpayment</div><strong>50,000 ₸</strong><div>Net variance vs expected</div><strong>-790,000 ₸</strong></div>
+    </section>
+  </div>
+  <section class="section" aria-labelledby="invoice-heading">
+    <div class="section-head"><h2 id="invoice-heading">Invoice reconciliation</h2><p>4 invoices require review</p></div>
+    <div class="panel table-panel">
+      <div class="toolbar">
+        <div class="filters" aria-label="Invoice status filter">
+          <button class="filter active" type="button" data-filter="ALL" aria-pressed="true">All</button>
+          <button class="filter" type="button" data-filter="ISSUES" aria-pressed="false">Needs review</button>
+          <button class="filter" type="button" data-filter="MISSING" aria-pressed="false">Missing</button>
+          <button class="filter" type="button" data-filter="PARTIAL" aria-pressed="false">Partial</button>
+          <button class="filter" type="button" data-filter="OVERPAID" aria-pressed="false">Overpaid</button>
+          <button class="filter" type="button" data-filter="SETTLED" aria-pressed="false">Settled</button>
+        </div>
+        <input class="search" id="invoice-search" type="search" aria-label="Search invoices" placeholder="Search unit or invoice">
+      </div>
+      <div class="table-scroll"><table><thead><tr><th scope="col">Unit / Invoice</th><th scope="col">Status</th><th scope="col" class="num">Expected</th><th scope="col" class="num">Received</th><th scope="col" class="num">Variance</th><th scope="col">Evidence</th></tr></thead><tbody id="invoice-body">
+        <tr data-status="SETTLED">
+          <td><strong>Unit 01</strong><small>INV-001</small></td>
+          <td><span class="status settled">Settled</span></td>
+          <td class="num">320,000 ₸</td>
+          <td class="num">320,000 ₸</td>
+          <td class="num variance settled">0 ₸</td>
+          <td><details><summary>View evidence</summary><ul><li><code>PAY-001</code> · row 1 · 320,000 ₸</li></ul><p>No reconciliation action needed.</p></details></td>
+        </tr>
+        <tr data-status="SETTLED">
+          <td><strong>Unit 02</strong><small>INV-002</small></td>
+          <td><span class="status settled">Settled</span></td>
+          <td class="num">280,000 ₸</td>
+          <td class="num">280,000 ₸</td>
+          <td class="num variance settled">0 ₸</td>
+          <td><details><summary>View evidence</summary><ul><li><code>PAY-002</code> · row 2 · 280,000 ₸</li></ul><p>No reconciliation action needed.</p></details></td>
+        </tr>
+        <tr data-status="MISSING">
+          <td><strong>Unit 03</strong><small>INV-003</small></td>
+          <td><span class="status missing">Missing</span></td>
+          <td class="num">350,000 ₸</td>
+          <td class="num">0 ₸</td>
+          <td class="num variance missing">-350,000 ₸</td>
+          <td><details><summary>View evidence</summary><ul><li>No matched payments.</li></ul><p>Verify whether the payment is absent from the source ledger.</p></details></td>
+        </tr>
+        <tr data-status="SETTLED">
+          <td><strong>Unit 04</strong><small>INV-004</small></td>
+          <td><span class="status settled">Settled</span></td>
+          <td class="num">250,000 ₸</td>
+          <td class="num">250,000 ₸</td>
+          <td class="num variance settled">0 ₸</td>
+          <td><details><summary>View evidence</summary><ul><li><code>PAY-004</code> · row 3 · 250,000 ₸</li></ul><p>No reconciliation action needed.</p></details></td>
+        </tr>
+        <tr data-status="PARTIAL">
+          <td><strong>Unit 05</strong><small>INV-005</small></td>
+          <td><span class="status partial">Partial</span></td>
+          <td class="num">420,000 ₸</td>
+          <td class="num">320,000 ₸</td>
+          <td class="num variance partial">-100,000 ₸</td>
+          <td><details><summary>View evidence</summary><ul><li><code>PAY-005</code> · row 4 · 320,000 ₸</li></ul><p>Review the remaining balance and any agreed adjustment.</p></details></td>
+        </tr>
+        <tr data-status="SETTLED">
+          <td><strong>Unit 06</strong><small>INV-006</small></td>
+          <td><span class="status settled">Settled</span></td>
+          <td class="num">300,000 ₸</td>
+          <td class="num">300,000 ₸</td>
+          <td class="num variance settled">0 ₸</td>
+          <td><details><summary>View evidence</summary><ul><li><code>PAY-006</code> · row 5 · 300,000 ₸</li></ul><p>No reconciliation action needed.</p></details></td>
+        </tr>
+        <tr data-status="SETTLED">
+          <td><strong>Unit 07</strong><small>INV-007</small></td>
+          <td><span class="status settled">Settled</span></td>
+          <td class="num">290,000 ₸</td>
+          <td class="num">290,000 ₸</td>
+          <td class="num variance settled">0 ₸</td>
+          <td><details><summary>View evidence</summary><ul><li><code>PAY-007</code> · row 6 · 290,000 ₸</li></ul><p>No reconciliation action needed.</p></details></td>
+        </tr>
+        <tr data-status="SETTLED">
+          <td><strong>Unit 08</strong><small>INV-008</small></td>
+          <td><span class="status settled">Settled</span></td>
+          <td class="num">400,000 ₸</td>
+          <td class="num">400,000 ₸</td>
+          <td class="num variance settled">0 ₸</td>
+          <td><details><summary>View evidence</summary><ul><li><code>PAY-008A</code> · row 7 · 150,000 ₸</li><li><code>PAY-008B</code> · row 8 · 250,000 ₸</li></ul><p>No reconciliation action needed.</p></details></td>
+        </tr>
+        <tr data-status="SETTLED">
+          <td><strong>Unit 09</strong><small>INV-009</small></td>
+          <td><span class="status settled">Settled</span></td>
+          <td class="num">260,000 ₸</td>
+          <td class="num">260,000 ₸</td>
+          <td class="num variance settled">0 ₸</td>
+          <td><details><summary>View evidence</summary><ul><li><code>PAY-009</code> · row 9 · 260,000 ₸</li></ul><p>No reconciliation action needed.</p></details></td>
+        </tr>
+        <tr data-status="OVERPAID">
+          <td><strong>Unit 10</strong><small>INV-010</small></td>
+          <td><span class="status overpaid">Overpaid</span></td>
+          <td class="num">340,000 ₸</td>
+          <td class="num">390,000 ₸</td>
+          <td class="num variance overpaid">+50,000 ₸</td>
+          <td><details><summary>View evidence</summary><ul><li><code>PAY-010</code> · row 10 · 390,000 ₸</li></ul><p>Check whether the excess is an advance or a recording error.</p></details></td>
+        </tr>
+        <tr data-status="SETTLED">
+          <td><strong>Unit 11</strong><small>INV-011</small></td>
+          <td><span class="status settled">Settled</span></td>
+          <td class="num">310,000 ₸</td>
+          <td class="num">310,000 ₸</td>
+          <td class="num variance settled">0 ₸</td>
+          <td><details><summary>View evidence</summary><ul><li><code>PAY-011</code> · row 11 · 310,000 ₸</li></ul><p>No reconciliation action needed.</p></details></td>
+        </tr>
+        <tr data-status="SETTLED">
+          <td><strong>Unit 12</strong><small>INV-012</small></td>
+          <td><span class="status settled">Settled</span></td>
+          <td class="num">360,000 ₸</td>
+          <td class="num">360,000 ₸</td>
+          <td class="num variance settled">0 ₸</td>
+          <td><details><summary>View evidence</summary><ul><li><code>PAY-012</code> · row 12 · 360,000 ₸</li></ul><p>No reconciliation action needed.</p></details></td>
+        </tr>
+        <tr data-status="SETTLED">
+          <td><strong>Unit 13</strong><small>INV-013</small></td>
+          <td><span class="status settled">Settled</span></td>
+          <td class="num">275,000 ₸</td>
+          <td class="num">275,000 ₸</td>
+          <td class="num variance settled">0 ₸</td>
+          <td><details><summary>View evidence</summary><ul><li><code>PAY-013</code> · row 13 · 275,000 ₸</li></ul><p>No reconciliation action needed.</p></details></td>
+        </tr>
+        <tr data-status="SETTLED">
+          <td><strong>Unit 14</strong><small>INV-014</small></td>
+          <td><span class="status settled">Settled</span></td>
+          <td class="num">330,000 ₸</td>
+          <td class="num">330,000 ₸</td>
+          <td class="num variance settled">0 ₸</td>
+          <td><details><summary>View evidence</summary><ul><li><code>PAY-014</code> · row 14 · 330,000 ₸</li></ul><p>No reconciliation action needed.</p></details></td>
+        </tr>
+        <tr data-status="MISSING">
+          <td><strong>Unit 15</strong><small>INV-015</small></td>
+          <td><span class="status missing">Missing</span></td>
+          <td class="num">390,000 ₸</td>
+          <td class="num">0 ₸</td>
+          <td class="num variance missing">-390,000 ₸</td>
+          <td><details><summary>View evidence</summary><ul><li>No matched payments.</li></ul><p>Verify whether the payment is absent from the source ledger.</p></details></td>
+        </tr>
+        <tr data-status="SETTLED">
+          <td><strong>Unit 16</strong><small>INV-016</small></td>
+          <td><span class="status settled">Settled</span></td>
+          <td class="num">300,000 ₸</td>
+          <td class="num">300,000 ₸</td>
+          <td class="num variance settled">0 ₸</td>
+          <td><details><summary>View evidence</summary><ul><li><code>PAY-016</code> · row 15 · 300,000 ₸</li></ul><p>No reconciliation action needed.</p></details></td>
+        </tr>
+        <tr data-status="SETTLED">
+          <td><strong>Unit 17</strong><small>INV-017</small></td>
+          <td><span class="status settled">Settled</span></td>
+          <td class="num">240,000 ₸</td>
+          <td class="num">240,000 ₸</td>
+          <td class="num variance settled">0 ₸</td>
+          <td><details><summary>View evidence</summary><ul><li><code>PAY-017</code> · row 16 · 240,000 ₸</li></ul><p>No reconciliation action needed.</p></details></td>
+        </tr>
+        <tr data-status="SETTLED">
+          <td><strong>Unit 18</strong><small>INV-018</small></td>
+          <td><span class="status settled">Settled</span></td>
+          <td class="num">365,000 ₸</td>
+          <td class="num">365,000 ₸</td>
+          <td class="num variance settled">0 ₸</td>
+          <td><details><summary>View evidence</summary><ul><li><code>PAY-018</code> · row 17 · 365,000 ₸</li></ul><p>No reconciliation action needed.</p></details></td>
+        </tr>
+        <tr data-status="SETTLED">
+          <td><strong>Unit 19</strong><small>INV-019</small></td>
+          <td><span class="status settled">Settled</span></td>
+          <td class="num">315,000 ₸</td>
+          <td class="num">315,000 ₸</td>
+          <td class="num variance settled">0 ₸</td>
+          <td><details><summary>View evidence</summary><ul><li><code>PAY-019</code> · row 18 · 315,000 ₸</li></ul><p>No reconciliation action needed.</p></details></td>
+        </tr>
+        <tr data-status="SETTLED">
+          <td><strong>Unit 20</strong><small>INV-020</small></td>
+          <td><span class="status settled">Settled</span></td>
+          <td class="num">280,000 ₸</td>
+          <td class="num">280,000 ₸</td>
+          <td class="num variance settled">0 ₸</td>
+          <td><details><summary>View evidence</summary><ul><li><code>PAY-020</code> · row 19 · 280,000 ₸</li></ul><p>No reconciliation action needed.</p></details></td>
+        </tr></tbody></table></div>
+      <div id="visible-count" class="table-footer" aria-live="polite">Showing 20 invoices</div>
+    </div>
+  </section>
+  <section class="section" aria-labelledby="source-heading">
+    <div class="section-head"><h2 id="source-heading">Source integrity incidents</h2><p>4 incidents · 20 unique valid / 23 input payment rows</p></div>
+    <div class="incidents">
+        <article class="incident duplicate">
+          <div class="incident-head">
+            <span class="status duplicate">Duplicate</span>
+            <strong>280,000 ₸</strong>
+          </div>
+          <h3>PAY-002</h3>
+          <p>Row 20 repeats payment ID from row 2; first valid record retained.</p>
+          <p class="action">Verify both source records before changing the ledger.</p>
+        </article>
+        <article class="incident conflict">
+          <div class="incident-head">
+            <span class="status conflict">Conflict</span>
+            <strong>340,000 ₸</strong>
+          </div>
+          <h3>PAY-010</h3>
+          <p>Row 21 repeats payment ID from row 10; first valid record retained.</p>
+          <p class="action">Verify both source records before changing the ledger.</p>
+        </article>
+        <article class="incident unmatched">
+          <div class="incident-head">
+            <span class="status unmatched">Unmatched</span>
+            <strong>100,000 ₸</strong>
+          </div>
+          <h3>PAY-900</h3>
+          <p>Row 22 references unknown invoice INV-900; not applied to rent.</p>
+          <p class="action">Identify the correct invoice or confirm the payment is unrelated.</p>
+        </article>
+        <article class="incident invalid">
+          <div class="incident-head">
+            <span class="status invalid">Invalid</span>
+            <strong>—</strong>
+          </div>
+          <h3>Payment row 23</h3>
+          <p>Rejected: payment_id, invoice_id and a positive integer amount are required.</p>
+          <p class="action">Review the source record and correct its format.</p>
+        </article></div>
+  </section>
+  <footer class="note">
+    <p><strong>Audit rules:</strong> First valid payment per ID is retained; repeated IDs are flagged and excluded. Unknown invoices remain unmatched. Invalid payment rows are rejected. Source incidents must not be added to outstanding rent: the amounts may overlap or be unrelated.</p>
+    <p><strong>RentTrace v0.1</strong><br>Offline reconciliation from a supplied JSON ledger. Findings are data discrepancies, not proof of missing bank transfers or fraud.</p>
+  </footer>
+</main>
+<script>
+(function () {
+  const buttons = document.querySelectorAll('.filter');
+  const rows = document.querySelectorAll('#invoice-body tr');
+  const search = document.getElementById('invoice-search');
+  let active = 'ALL';
+  function update() {
+    const query = search.value.trim().toLowerCase();
+    let visible = 0;
+    rows.forEach(function(row) {
+      const status = row.dataset.status;
+      const statusMatches = active === 'ALL' || (active === 'ISSUES' && status !== 'SETTLED') || status === active;
+      const textMatches = row.cells[0].textContent.toLowerCase().includes(query);
+      row.hidden = !(statusMatches && textMatches);
+      if (!row.hidden) visible += 1;
+    });
+    document.getElementById('visible-count').textContent = 'Showing ' + visible + ' of ' + rows.length + ' invoices';
+  }
+  buttons.forEach(function(button) {
+    button.addEventListener('click', function() {
+      active = button.dataset.filter;
+      buttons.forEach(function(item) {
+        const selected = item === button;
+        item.classList.toggle('active', selected);
+        item.setAttribute('aria-pressed', selected ? 'true' : 'false');
+      });
+      update();
+    });
+  });
+  search.addEventListener('input', update);
+})();
+</script>
+</body></html>

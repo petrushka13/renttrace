@@ -1,0 +1,223 @@
+{
+  "portfolio": "Demo Property Portfolio",
+  "period": "2026-12",
+  "invoices": [
+    {
+      "invoice_id": "INV-001",
+      "property": "Unit 01",
+      "expected": 320000
+    },
+    {
+      "invoice_id": "INV-002",
+      "property": "Unit 02",
+      "expected": 280000
+    },
+    {
+      "invoice_id": "INV-003",
+      "property": "Unit 03",
+      "expected": 350000
+    },
+    {
+      "invoice_id": "INV-004",
+      "property": "Unit 04",
+      "expected": 250000
+    },
+    {
+      "invoice_id": "INV-005",
+      "property": "Unit 05",
+      "expected": 420000
+    },
+    {
+      "invoice_id": "INV-006",
+      "property": "Unit 06",
+      "expected": 300000
+    },
+    {
+      "invoice_id": "INV-007",
+      "property": "Unit 07",
+      "expected": 290000
+    },
+    {
+      "invoice_id": "INV-008",
+      "property": "Unit 08",
+      "expected": 400000
+    },
+    {
+      "invoice_id": "INV-009",
+      "property": "Unit 09",
+      "expected": 260000
+    },
+    {
+      "invoice_id": "INV-010",
+      "property": "Unit 10",
+      "expected": 340000
+    },
+    {
+      "invoice_id": "INV-011",
+      "property": "Unit 11",
+      "expected": 310000
+    },
+    {
+      "invoice_id": "INV-012",
+      "property": "Unit 12",
+      "expected": 360000
+    },
+    {
+      "invoice_id": "INV-013",
+      "property": "Unit 13",
+      "expected": 275000
+    },
+    {
+      "invoice_id": "INV-014",
+      "property": "Unit 14",
+      "expected": 330000
+    },
+    {
+      "invoice_id": "INV-015",
+      "property": "Unit 15",
+      "expected": 390000
+    },
+    {
+      "invoice_id": "INV-016",
+      "property": "Unit 16",
+      "expected": 300000
+    },
+    {
+      "invoice_id": "INV-017",
+      "property": "Unit 17",
+      "expected": 240000
+    },
+    {
+      "invoice_id": "INV-018",
+      "property": "Unit 18",
+      "expected": 365000
+    },
+    {
+      "invoice_id": "INV-019",
+      "property": "Unit 19",
+      "expected": 315000
+    },
+    {
+      "invoice_id": "INV-020",
+      "property": "Unit 20",
+      "expected": 280000
+    }
+  ],
+  "payments": [
+    {
+      "payment_id": "PAY-001",
+      "invoice_id": "INV-001",
+      "amount": 320000
+    },
+    {
+      "payment_id": "PAY-002",
+      "invoice_id": "INV-002",
+      "amount": 280000
+    },
+    {
+      "payment_id": "PAY-004",
+      "invoice_id": "INV-004",
+      "amount": 250000
+    },
+    {
+      "payment_id": "PAY-005",
+      "invoice_id": "INV-005",
+      "amount": 320000
+    },
+    {
+      "payment_id": "PAY-006",
+      "invoice_id": "INV-006",
+      "amount": 300000
+    },
+    {
+      "payment_id": "PAY-007",
+      "invoice_id": "INV-007",
+      "amount": 290000
+    },
+    {
+      "payment_id": "PAY-008A",
+      "invoice_id": "INV-008",
+      "amount": 150000
+    },
+    {
+      "payment_id": "PAY-008B",
+      "invoice_id": "INV-008",
+      "amount": 250000
+    },
+    {
+      "payment_id": "PAY-009",
+      "invoice_id": "INV-009",
+      "amount": 260000
+    },
+    {
+      "payment_id": "PAY-010",
+      "invoice_id": "INV-010",
+      "amount": 390000
+    },
+    {
+      "payment_id": "PAY-011",
+      "invoice_id": "INV-011",
+      "amount": 310000
+    },
+    {
+      "payment_id": "PAY-012",
+      "invoice_id": "INV-012",
+      "amount": 360000
+    },
+    {
+      "payment_id": "PAY-013",
+      "invoice_id": "INV-013",
+      "amount": 275000
+    },
+    {
+      "payment_id": "PAY-014",
+      "invoice_id": "INV-014",
+      "amount": 330000
+    },
+    {
+      "payment_id": "PAY-016",
+      "invoice_id": "INV-016",
+      "amount": 300000
+    },
+    {
+      "payment_id": "PAY-017",
+      "invoice_id": "INV-017",
+      "amount": 240000
+    },
+    {
+      "payment_id": "PAY-018",
+      "invoice_id": "INV-018",
+      "amount": 365000
+    },
+    {
+      "payment_id": "PAY-019",
+      "invoice_id": "INV-019",
+      "amount": 315000
+    },
+    {
+      "payment_id": "PAY-020",
+      "invoice_id": "INV-020",
+      "amount": 280000
+    },
+    {
+      "payment_id": "PAY-002",
+      "invoice_id": "INV-002",
+      "amount": 280000
+    },
+    {
+      "payment_id": "PAY-010",
+      "invoice_id": "INV-010",
+      "amount": 340000
+    },
+    {
+      "payment_id": "PAY-900",
+      "invoice_id": "INV-900",
+      "amount": 100000
+    },
+    {
+      "payment_id": "PAY-901",
+      "invoice_id": "INV-012",
+      "amount": "150000"
+    }
+  ]
+}
